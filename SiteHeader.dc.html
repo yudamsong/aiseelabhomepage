@@ -11,6 +11,8 @@
 <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
 <style>
   .nav-toggle { display:none; }
+  html, body { overflow-x:clip; }
+  @media (max-width:760px){ body * { animation-duration:0s !important; animation-iteration-count:1 !important; } }
   @media (max-width:1024px){
     .m-grid3 { grid-template-columns:repeat(2,minmax(0,1fr)) !important; }
   }
@@ -43,6 +45,14 @@
     .m-team-photos { width:100%; }
     .m-team-photos > div { flex:1 1 0; min-width:0; }
     .m-team-photos > div > div { width:100% !important; height:auto !important; aspect-ratio:3/4; }
+  }
+  @media (max-width:360px){
+    .site-header { flex-wrap:nowrap !important; padding:8px 12px !important; gap:8px !important; }
+    .site-header:has(.site-nav.open) { flex-wrap:wrap !important; }
+    .site-header img { width:32px !important; height:32px !important; }
+    .site-header > a:first-child span span:first-child { display:none !important; }
+    .site-header > a:first-child span span:last-child { font-size:16px !important; white-space:nowrap; }
+    .site-lang span { padding:4px 6px !important; }
   }
   @media (max-width:640px){
     .m-grid3 { grid-template-columns:1fr !important; }

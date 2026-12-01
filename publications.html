@@ -17,14 +17,29 @@
   .section-h { font-weight:700; color:#191F28; letter-spacing:-0.03em; }
   input::placeholder { color:#B0B8C1; }
   input:focus { outline:none; border-color:#1B3A6B; }
+  html, body { overflow-x:clip; }
+  @media (max-width:900px) {
+    .m-grid3 { grid-template-columns:minmax(0,1fr) !important; gap:12px !important; }
+    .m-sec { padding-left:18px !important; padding-right:18px !important; }
+    .m-sticky { position:static !important; }
+    .m-chips { flex-wrap:nowrap !important; overflow-x:auto; -webkit-overflow-scrolling:touch; scrollbar-width:none; padding-bottom:4px; }
+    .m-chips > * { flex-shrink:0; }
+    .m-li { flex-wrap:wrap !important; gap:6px 12px !important; }
+    .m-li > div { flex:1 1 calc(100% - 42px) !important; }
+    .m-badge { margin-left:42px; }
+  }
+  @media (max-width:640px) {
+    .m-h2 { font-size:30px !important; }
+    .m-sec { padding-top:36px !important; }
+  }
 </style>
 </helmet>
 <div style="min-height:100vh;display:flex;flex-direction:column;">
   <dc-import name="SiteHeader" active="publications" hint-size="100%,82px"></dc-import>
   <main style="flex:1;">
 
-    <section style="max-width:1100px;margin:0 auto;padding:64px 48px 0;">
-      <h2 class="section-h" style="font-size:40px;">Publications</h2>
+    <section class="m-sec" style="max-width:1100px;margin:0 auto;padding:64px 48px 0;">
+      <h2 class="section-h m-h2" style="font-size:40px;">Publications</h2>
       <p style="margin-top:10px;color:#8B95A1;font-size:16px;">Research Results&nbsp;&nbsp;(*Corresponding Author)</p>
       <div class="m-grid3" style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:32px;">
         <sc-for list="{{ stats }}" as="s" hint-placeholder-count="3">
@@ -36,7 +51,7 @@
       </div>
     </section>
 
-    <section style="max-width:1100px;margin:0 auto;padding:56px 48px 0;">
+    <section class="m-sec" style="max-width:1100px;margin:0 auto;padding:56px 48px 0;">
       <h3 class="section-h" style="font-size:22px;margin-bottom:20px;">주요 논문</h3>
       <div class="m-grid3" style="display:grid;grid-template-columns:repeat(3,1fr);gap:20px;">
         <sc-for list="{{ highlights }}" as="hl" hint-placeholder-count="3">
@@ -49,10 +64,10 @@
       </div>
     </section>
 
-    <section style="max-width:1100px;margin:0 auto;padding:56px 48px 88px;">
-      <div style="position:sticky;top:82px;background:#fff;padding:14px 0 18px;z-index:10;">
+    <section class="m-sec" style="max-width:1100px;margin:0 auto;padding:56px 48px 88px;">
+      <div class="m-sticky" style="background:#fff;padding:14px 0 18px;">
         <input type="text" value="{{ query }}" onChange="{{ onSearch }}" placeholder="제목, 저자, 저널로 검색" style="width:100%;height:54px;padding:0 20px;font-size:16px;font-family:inherit;color:#191F28;background:#F2F4F6;border:1px solid #F2F4F6;border-radius:14px;transition:border-color .2s;">
-        <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;">
+        <div class="m-chips" style="display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;">
           <sc-for list="{{ yearChips }}" as="c" hint-placeholder-count="8">
             <span onClick="{{ c.onClick }}" style="{{ c.style }}">{{ c.label }}</span>
           </sc-for>
@@ -70,7 +85,7 @@
               </div>
               <ul style="list-style:none;display:flex;flex-direction:column;">
                 <sc-for list="{{ g.items }}" as="it" hint-placeholder-count="3">
-                  <li style="display:flex;gap:16px;padding:18px 4px;border-bottom:1px solid #E5E8EB;">
+                  <li class="m-li" style="display:flex;gap:16px;padding:18px 4px;border-bottom:1px solid #E5E8EB;">
                     <span style="flex-shrink:0;width:30px;font-size:14px;font-weight:700;color:#B0B8C1;padding-top:2px;">{{ it.num }}</span>
                     <div style="flex:1;display:flex;flex-direction:column;gap:6px;min-width:0;">
                       <span style="font-size:15px;line-height:1.7;color:#4E5968;text-wrap:pretty;">{{ it.text }}</span>
@@ -79,10 +94,10 @@
                       </sc-if>
                     </div>
                     <sc-if value="{{ it.first }}" hint-placeholder-val="{{ false }}">
-                      <span style="flex-shrink:0;align-self:flex-start;font-size:12px;font-weight:700;color:#1B3A6B;background:#E7ECF5;border-radius:999px;padding:5px 10px;white-space:nowrap;">제1저자</span>
+                      <span class="m-badge" style="flex-shrink:0;align-self:flex-start;font-size:12px;font-weight:700;color:#1B3A6B;background:#E7ECF5;border-radius:999px;padding:5px 10px;white-space:nowrap;">제1저자</span>
                     </sc-if>
                     <sc-if value="{{ it.corrOnly }}" hint-placeholder-val="{{ false }}">
-                      <span style="flex-shrink:0;align-self:flex-start;font-size:12px;font-weight:700;color:#1B3A6B;background:#E7ECF5;border-radius:999px;padding:5px 10px;white-space:nowrap;">교신저자</span>
+                      <span class="m-badge" style="flex-shrink:0;align-self:flex-start;font-size:12px;font-weight:700;color:#1B3A6B;background:#E7ECF5;border-radius:999px;padding:5px 10px;white-space:nowrap;">교신저자</span>
                     </sc-if>
                   </li>
                 </sc-for>
