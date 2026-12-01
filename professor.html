@@ -22,12 +22,12 @@
   <main style="flex:1;background:#F2F4F6;">
     <section style="max-width:1100px;margin:0 auto;padding:72px 48px;">
       <h2 class="section-h" style="font-size:34px;margin-bottom:36px;">Professor</h2>
-      <div style="display:grid;grid-template-columns:300px 1fr;gap:48px;align-items:start;">
+      <div class="m-stack" style="display:grid;grid-template-columns:300px 1fr;gap:48px;align-items:start;">
         <div>
           <img src="professor-yeom.jpg" alt="Jong-min Yeom" style="width:100%;height:auto;border:1px solid #E5E8EB;background:#fff;display:block;border-radius:20px;box-shadow:0px 5px 10px rgba(0,0,0,0.06);">
           <h3 class="section-h" style="font-size:26px;margin-top:18px;">Jong-min Yeom</h3>
           <div style="margin-top:14px;font-size:14px;line-height:1.9;color:#4E5968;">
-            <div><b style="color:#191F28;">POSITION</b> Associate Prof.</div>
+            <div><b style="color:#191F28;">POSITION</b> Professor</div>
             <div><b style="color:#191F28;">TEL</b> 063-270-3350</div>
             <div><b style="color:#191F28;">E-MAIL</b> jmyeom@jbnu.ac.kr / yeom.jongmin@gmail.com</div>
             <div><b style="color:#191F28;">HOMEPAGE</b> <a href="http://ers.jbnu.ac.kr" style="color:#1B3A6B;">http://ers.jbnu.ac.kr</a></div>
@@ -35,21 +35,66 @@
           </div>
         </div>
         <div style="display:flex;flex-direction:column;gap:28px;">
-          <sc-for list="{{ profBlocks }}" as="b" hint-placeholder-count="5">
             <div style="background:#fff;border:1px solid #E5E8EB;border-radius:20px;padding:26px 28px;">
-              <h4 class="section-h" style="font-size:18px;letter-spacing:.02em;color:#1B3A6B;margin-bottom:14px;">{{ b.title }}</h4>
+              <h4 class="section-h" style="font-size:18px;letter-spacing:.02em;color:#1B3A6B;margin-bottom:14px;">FIELD OF STUDY</h4>
               <ul style="list-style:none;display:flex;flex-direction:column;gap:12px;">
-                <sc-for list="{{ b.items }}" as="it" hint-placeholder-count="3">
-                  <li style="font-size:14px;line-height:1.6;color:#4E5968;">
-                    <sc-if value="{{ it.period }}" hint-placeholder-val="x">
-                      <span style="display:block;font-weight:700;color:#191F28;">{{ it.period }}</span>
-                    </sc-if>
-                    <span>{{ it.text }}</span>
-                  </li>
-                </sc-for>
+                <li style="font-size:14px;line-height:1.6;color:#4E5968;"><span>Satellite-Based Environmental Remote Sensing</span></li>
+                <li style="font-size:14px;line-height:1.6;color:#4E5968;"><span>Artificial Intelligence (Machine Learning, Deep Learning)</span></li>
+                <li style="font-size:14px;line-height:1.6;color:#4E5968;"><span>Satellite Imagery Processing and Modeling</span></li>
+                <li style="font-size:14px;line-height:1.6;color:#4E5968;"><span>Modeling of Renewable Energy Potential</span></li>
+                <li style="font-size:14px;line-height:1.6;color:#4E5968;"><span>Predictive Research on Global Environmental Changes</span></li>
               </ul>
             </div>
-          </sc-for>
+            <div style="background:#fff;border:1px solid #E5E8EB;border-radius:20px;padding:26px 28px;">
+              <h4 class="section-h" style="font-size:18px;letter-spacing:.02em;color:#1B3A6B;margin-bottom:14px;">RESEARCH OVERVIEW</h4>
+              <ul style="list-style:none;display:flex;flex-direction:column;gap:12px;">
+                <li style="font-size:14px;line-height:1.6;color:#4E5968;"><span>Combines satellite remote sensing and ground observations to retrieve land-surface information, and analyzes climate, agriculture and energy variables with AI and physical models.</span></li>
+                <li style="font-size:14px;line-height:1.6;color:#4E5968;"><span>Key techniques: cross-sensor calibration of multi-satellite data, surface reflectance retrieval, spatiotemporal super-resolution, cloud and fog detection, and solar radiation forecasting.</span></li>
+                <li style="font-size:14px;line-height:1.6;color:#4E5968;"><span>Extracts vegetation indices, spectral and atmospheric information from MODIS, GK-2A and KOMPSAT, and validates algorithms with ASOS and ground spectral measurements.</span></li>
+                <li style="font-size:14px;line-height:1.6;color:#4E5968;"><span>Couples crop models with deep learning to predict rice growth and yield at the pixel level, extending to climate change, drought and extreme-climate monitoring and bioenergy assessment of agricultural by-products.</span></li>
+              </ul>
+            </div>
+            <div style="background:#fff;border:1px solid #E5E8EB;border-radius:20px;padding:26px 28px;">
+              <h4 class="section-h" style="font-size:18px;letter-spacing:.02em;color:#1B3A6B;margin-bottom:14px;">KEY RESEARCH AREAS</h4>
+              <ul style="list-style:none;display:flex;flex-direction:column;gap:12px;">
+                <li style="font-size:14px;line-height:1.6;color:#4E5968;"><span>Multi-Satellite Data Fusion and AI-Based Surface Environmental Observation</span></li>
+                <li style="font-size:14px;line-height:1.6;color:#4E5968;"><span>Satellite and Crop Model Integrated Rice Growth and Yield Prediction</span></li>
+                <li style="font-size:14px;line-height:1.6;color:#4E5968;"><span>Geostationary Satellite-Based Solar Radiation Retrieval and Renewable Energy Forecasting</span></li>
+              </ul>
+            </div>
+            <div style="background:#fff;border:1px solid #E5E8EB;border-radius:20px;padding:26px 28px;">
+              <h4 class="section-h" style="font-size:18px;letter-spacing:.02em;color:#1B3A6B;margin-bottom:14px;">EDUCATION</h4>
+              <ul style="list-style:none;display:flex;flex-direction:column;gap:12px;">
+                <li style="font-size:14px;line-height:1.6;color:#4E5968;"><span style="display:block;font-weight:700;color:#191F28;">2005.03∼2009.02</span><span>Ph.D. Dept. of Environmental Atmospheric Sciences, Pukyong National University, Busan, Korea (2009). Thesis: An improved design of solar surface radiation parameterization using satellite data</span></li>
+                <li style="font-size:14px;line-height:1.6;color:#4E5968;"><span style="display:block;font-weight:700;color:#191F28;">2003.03∼2005.02</span><span>M.Sc. Dept. of Environmental Atmospheric Sciences, Pukyong National University, Busan, Korea (2005). Dissertation: Reflectance normalization via BRDF model for the Korean vegetation using MODIS 250m Data</span></li>
+                <li style="font-size:14px;line-height:1.6;color:#4E5968;"><span style="display:block;font-weight:700;color:#191F28;">1996.03∼2003.02</span><span>B.Sc. Dept. of Environmental Atmospheric Sciences, Pukyong National University, Busan, Korea (2003)</span></li>
+              </ul>
+            </div>
+            <div style="background:#fff;border:1px solid #E5E8EB;border-radius:20px;padding:26px 28px;">
+              <h4 class="section-h" style="font-size:18px;letter-spacing:.02em;color:#1B3A6B;margin-bottom:14px;">EMPLOYMENT</h4>
+              <ul style="list-style:none;display:flex;flex-direction:column;gap:12px;">
+                <li style="font-size:14px;line-height:1.6;color:#4E5968;"><span style="display:block;font-weight:700;color:#191F28;">2023.04∼Present</span><span>Professor, Jeonbuk National University, Department of Earth and Environmental Sciences</span></li>
+                <li style="font-size:14px;line-height:1.6;color:#4E5968;"><span style="display:block;font-weight:700;color:#191F28;">2010.09∼2023.03</span><span>Senior Researcher, Satellite Operation Center, Satellite Application Division, Korea Aerospace Research Institute (KARI)</span></li>
+                <li style="font-size:14px;line-height:1.6;color:#4E5968;"><span style="display:block;font-weight:700;color:#191F28;">2015.03∼2018.02</span><span>Postdoctoral Researcher, Geographical Information Science Center of Excellence Department, South Dakota State University</span></li>
+                <li style="font-size:14px;line-height:1.6;color:#4E5968;"><span style="display:block;font-weight:700;color:#191F28;">2009.03∼2009.08</span><span>Postdoctoral Researcher, Brain Korea 21 Graduate School of Earth Environmental System, Pukyong National University</span></li>
+              </ul>
+            </div>
+            <div style="background:#fff;border:1px solid #E5E8EB;border-radius:20px;padding:26px 28px;">
+              <h4 class="section-h" style="font-size:18px;letter-spacing:.02em;color:#1B3A6B;margin-bottom:14px;">PROFESSIONAL SERVICE</h4>
+              <ul style="list-style:none;display:flex;flex-direction:column;gap:12px;">
+                <li style="font-size:14px;line-height:1.6;color:#4E5968;"><span style="display:block;font-weight:700;color:#191F28;">2013.01∼Present</span><span>Associate editor, Korean Journal of Remote Sensing</span></li>
+                <li style="font-size:14px;line-height:1.6;color:#4E5968;"><span style="display:block;font-weight:700;color:#191F28;">2019.10∼Present</span><span>Associate editor, GEO Data Journal</span></li>
+              </ul>
+            </div>
+            <div style="background:#fff;border:1px solid #E5E8EB;border-radius:20px;padding:26px 28px;">
+              <h4 class="section-h" style="font-size:18px;letter-spacing:.02em;color:#1B3A6B;margin-bottom:14px;">ACHIEVEMENTS</h4>
+              <ul style="list-style:none;display:flex;flex-direction:column;gap:12px;">
+                <li style="font-size:14px;line-height:1.6;color:#4E5968;"><span style="display:block;font-weight:700;color:#191F28;">2022.10</span><span>Outstanding Academic Award, GAIDAS</span></li>
+                <li style="font-size:14px;line-height:1.6;color:#4E5968;"><span style="display:block;font-weight:700;color:#191F28;">2022.10</span><span>Outstanding Poster Award, KOSAE</span></li>
+                <li style="font-size:14px;line-height:1.6;color:#4E5968;"><span style="display:block;font-weight:700;color:#191F28;">2015.10</span><span>Outstanding Research Award, KARI</span></li>
+                <li style="font-size:14px;line-height:1.6;color:#4E5968;"><span style="display:block;font-weight:700;color:#191F28;">2008.10</span><span>Outstanding thesis award, Asia GIS Academy</span></li>
+              </ul>
+            </div>
         </div>
       </div>
     </section>
@@ -59,40 +104,7 @@
 </x-dc>
 <script type="text/x-dc" data-dc-script>
 class Component extends DCLogic {
-  renderVals() {
-    return {
-      profBlocks: [
-        { title: 'FIELD OF STUDY', items: [
-          { text: 'Satellite-Based Environmental Remote Sensing' },
-          { text: 'Artificial Intelligence (Machine Learning, Deep Learning)' },
-          { text: 'Satellite Imagery Processing and Modeling' },
-          { text: 'Modeling of Renewable Energy Potential' },
-          { text: 'Predictive Research on Global Environmental Changes' }
-        ]},
-        { title: 'EDUCATION', items: [
-          { period: '2005.03∼2009.02', text: 'Ph.D. Dept. of Environmental Atmospheric Sciences, Pukyong National University, Busan, Korea (2009). Thesis: An improved design of solar surface radiation parameterization using satellite data' },
-          { period: '2003.03∼2005.02', text: 'M.Sc. Dept. of Environmental Atmospheric Sciences, Pukyong National University, Busan, Korea (2005). Dissertation: Reflectance normalization via BRDF model for the Korean vegetation using MODIS 250m Data' },
-          { period: '1996.03∼2003.02', text: 'B.Sc. Dept. of Environmental Atmospheric Sciences, Pukyong National University, Busan, Korea (2003)' }
-        ]},
-        { title: 'EMPLOYMENT', items: [
-          { period: '2023.04∼Present', text: 'Associate Professor, Jeonbuk National University, Department of Earth and Environmental Sciences' },
-          { period: '2010.09∼2023.03', text: 'Senior Researcher, Satellite Operation Center, Satellite Application Division, Korea Aerospace Research Institute (KARI)' },
-          { period: '2015.03∼2018.02', text: 'Postdoctoral Researcher, Geographical Information Science Center of Excellence Department, South Dakota State University' },
-          { period: '2009.03∼2009.08', text: 'Postdoctoral Researcher, Brain Korea 21 Graduate School of Earth Environmental System, Pukyong National University' }
-        ]},
-        { title: 'PROFESSIONAL SERVICE', items: [
-          { period: '2013.01∼Present', text: 'Associate editor, Korean Journal of Remote Sensing' },
-          { period: '2019.10∼Present', text: 'Associate editor, GEO Data Journal' }
-        ]},
-        { title: 'ACHIEVEMENTS', items: [
-          { period: '2022.10', text: 'Outstanding Academic Award, GAIDAS' },
-          { period: '2022.10', text: 'Outstanding Poster Award, KOSAE' },
-          { period: '2015.10', text: 'Outstanding Research Award, KARI' },
-          { period: '2008.10', text: 'Outstanding thesis award, Asia GIS Academy' }
-        ]}
-      ]
-    };
-  }
+  renderVals() { return {}; }
 }
 </script>
 </body>
